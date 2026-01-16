@@ -375,6 +375,10 @@ ha() {
   local cmd="${1:-help}"
   shift || true
   case "$cmd" in
+    core|addons|supervisor|host|os|dns|network|hardware|info|jobs|mounts|multicast|observer|resolution|security|store|authentication|audio|backups|banner|cli|completion|available-updates|refresh-updates)
+      command ha "$cmd" "$@"
+      return $?
+      ;;
     help|-h|--help) ha_help ;;
     ping)   ha_ping ;;
     state)  ha_state "$@" ;;
